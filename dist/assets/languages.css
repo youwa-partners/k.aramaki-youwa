@@ -1,0 +1,62 @@
+.language-picker { position: relative; }
+.language-picker summary { display: flex; align-items: center; gap: 7px; min-height: 42px; font-size: 12px; white-space: nowrap; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.language-picker summary i { height: 6px; width: 6px; margin-left: 2px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); }
+.language-picker[open] summary i { transform: translateY(1px) rotate(225deg); }
+.globe-icon { display: inline-block; width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%; position: relative; }
+.globe-icon::before,.globe-icon::after { content: ""; position: absolute; }
+.globe-icon::before { inset: 0 3.5px; border-inline: 1px solid currentColor; border-radius: 50%; }
+.globe-icon::after { inset: 6px 1px auto; border-top: 1px solid currentColor; }
+.language-list { position: absolute; inset: calc(100% + 2px) 0 auto auto; width: max-content; min-width: 132px; padding: 6px 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line); box-shadow: 0 10px 34px #08181933; }
+.language-list a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 15px; font-size: 13px; line-height: 1.5; }
+.language-list a:hover,.language-list a:focus-visible { background: var(--tint); }
+.language-list a[aria-current]::after { content: "✓"; color: var(--gold); }
+
+@font-face { font-family: YouwaKorean; src: url(display-ko.woff2) format("woff2"); font-display: swap; }
+html:lang(en) { --serif: var(--latin); --sans: Arial,sans-serif; }
+html:lang(ko) { --serif: YouwaKorean, "AppleMyungjo", "Noto Serif CJK KR", serif; --sans: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+html:lang(ko) :is(h1,h2,h3,h4,p,a,summary,dt) { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(en) .hero-title { font-size: clamp(45px,5.6vw,85px); line-height: 1.08; letter-spacing: -.025em; }
+html:lang(ko) .hero-title { font-size: clamp(42px,5.4vw,78px); line-height: 1.32; }
+.head-inner { gap: clamp(14px,2vw,28px); }
+.desktop-nav { margin-left: auto; }
+.language-picker { flex: none; font-family: var(--sans); }
+.language-picker summary { list-style: none; cursor: pointer; }
+.language-picker summary::-webkit-details-marker { display: none; }
+@media (min-width:801px) and (max-width:1050px) {
+  .desktop-nav { display: none; }
+  .menu-toggle { display: flex; align-items: center; gap: 7px; background: none; color: white; border: 0; padding: 10px 0; min-height: 44px; }
+  .menu-toggle i { width: 23px; height: 9px; border-block: 1px solid currentColor; }
+  .mobile-nav:not([hidden]) { display: grid; padding: 10px 5% 22px; background: var(--forest); }
+  .mobile-nav a { color: white; padding: 8px 0; }
+}
+@media (max-width:1050px) { .language-picker { margin-left: auto; } }
+@media (max-width:640px) {
+  .head-inner { width: 91%; gap: 10px; }
+  .head-inner .brand { gap: 6px; }
+  .head-inner .brand img { width: 30px; height: 30px; }
+  .head-inner .brand strong { font-size: clamp(15px,4.6vw,22px); }
+  .menu-toggle span { display: none; }
+  .menu-toggle { padding-left: 2px; }
+  .language-picker summary { gap: 4px; min-height: 44px; }
+  html:lang(en) .hero-title { font-size: clamp(36px,9vw,55px); }
+  html:lang(ko) .hero-title { font-size: clamp(34px,8.3vw,53px); }
+}
+
+:root { --yamabuki: #ce9f35; --beni: #d80964; }
+.masthead .contact-nav { color: white; }
+.language-list { z-index: 4; }
+.language-picker summary, .menu-toggle { color: var(--marine); }
+@media (min-width: 801px) and (max-width: 1050px) {
+  .mobile-nav:not([hidden]) { position: absolute; inset: 100% 0 auto; }
+}
+.home-opening-copy { position: relative; }
+html:lang(en) .home-opening h1 { font-size: clamp(40px, 4.9vw, 80px); line-height: 1.16; letter-spacing: -.015em; }
+html:lang(ko) .home-opening h1 { font-size: clamp(38px, 4.8vw, 78px); line-height: 1.35; }
+html:lang(en) .home-opening p, html:lang(ko) .home-opening p { max-width: min(45%, 44em); }
+@media (max-width: 640px) {
+  html:lang(en) .home-opening h1 { font-size: clamp(31px, 8.2vw, 48px); }
+  html:lang(ko) .home-opening h1 { font-size: clamp(31px, 8.7vw, 48px); }
+  html:lang(en) .home-opening p, html:lang(ko) .home-opening p { max-width: 100%; }
+}
